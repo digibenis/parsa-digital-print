@@ -130,9 +130,11 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
 .svc-grid{display:grid;gap:1rem;grid-template-columns:1fr}
 .svc{
   border:1px solid var(--line);border-radius:var(--radius);
-  padding:1.2rem 1.15rem 1.25rem;background:#fff;
+  padding:0;background:#fff;overflow:hidden;display:flex;flex-direction:column;
   transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
 }
+.svc-img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--line);background:var(--bg-soft)}
+.svc-body{padding:1.2rem 1.15rem 1.25rem;display:flex;flex-direction:column;flex:1}
 .svc:hover{border-color:rgba(211,47,47,.45);box-shadow:0 14px 30px -22px rgba(0,0,0,.5);transform:translateY(-2px)}
 .svc-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem}
 .svc h3{font-size:1.05rem;margin:0}
@@ -340,12 +342,14 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
     <div class="wrap">
       <div class="sec-head">
         <span class="sec-kicker">خدمات</span>
-        <h2>هر کاری که به چاپ و دفتر فنی مربوط است</h2>
-        <p class="sec-sub">چهار گروه خدمت، همه در یک جا.</p>
+        <h2>هر کاری که به چاپ، کافی‌نت و دفتر فنی مربوط است، همین‌جاست</h2>
+        <p class="sec-sub">از کارت ویزیت و پرینت تا طراحی سایت و سئو، چهار گروه خدمت در یک مکان.</p>
       </div>
 
       <div class="svc-grid">
         <article class="svc">
+          <img class="svc-img" src="assets/business-cards.jpg" alt="کارت ویزیت‌های چاپ‌شده روی کاغذ سفید" loading="lazy" width="900" height="562">
+          <div class="svc-body">
           <div class="svc-head">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V4h12v5"/><rect x="3" y="9" width="18" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg></span>
             <h3>چاپ دیجیتال</h3>
@@ -359,9 +363,13 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
             <li>پرینت رنگی و سیاه‌وسفید</li>
             <li>لمینت و صحافی</li>
           </ul>
+        
+          </div>
         </article>
 
         <article class="svc">
+          <img class="svc-img" src="assets/print-shop.jpg" alt="دستگاه‌های پرینت و کپی و رایانه در کافی‌نت پارسا" loading="lazy" width="900" height="562">
+          <div class="svc-body">
           <div class="svc-head">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
             <h3>کافی‌نت</h3>
@@ -374,9 +382,13 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
             <li>اینترنت و کارهای اداری آنلاین</li>
             <li>ثبت‌نام و پرداخت‌های اینترنتی</li>
           </ul>
+        
+          </div>
         </article>
 
         <article class="svc">
+          <img class="svc-img" src="assets/stationery.jpg" alt="دفتر، خودکار، مداد و ملزومات تحریر روی میز" loading="lazy" width="900" height="562">
+          <div class="svc-body">
           <div class="svc-head">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h11v16H4zM15 9h5v12h-5z"/><path d="M7 9h5M7 13h5M7 17h5"/></svg></span>
             <h3>لوازم تحریر</h3>
@@ -388,9 +400,13 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
             <li>پوشه و زون‌کن</li>
             <li>ملزومات اداری و مدرسه</li>
           </ul>
+        
+          </div>
         </article>
 
         <article class="svc">
+          <img class="svc-img" src="assets/flyers.jpg" alt="نمونه بروشور و تراکت طراحی‌شده در دفتر فنی پارسا" loading="lazy" width="900" height="562">
+          <div class="svc-body">
           <div class="svc-head">
             <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg></span>
             <h3>خدمات دفتر فنی</h3>
@@ -403,6 +419,8 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
             <li>تولید محتوا</li>
             <li>مشاوره چاپ</li>
           </ul>
+        
+          </div>
         </article>
       </div>
     </div>
