@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>چاپ دیجیتال پارسا | نمونه‌کار DigiBenis</title>
+<meta name="description" content="چاپ دیجیتال پارسا؛ چاپ و کافی‌نت، لوازم تحریر و خدمات دفتر فنی. نمونه‌کار طراحی سایت توسط DigiBenis.">
+<style>
+@font-face{
+  font-family:'Vazirmatn';
+  src:url('https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:'Vazirmatn';
+  src:url('https://cdn.jsdelivr.net/npm/vazirmatn@33.0.3/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+  font-weight:700;font-style:normal;font-display:swap;
+}
+:root{
+  --bg:#ffffff;
+  --bg-soft:#f7f7f8;
+  --ink:#111111;
+  --ink-2:#3f3f46;
+  --muted:#6b7280;
+  --red:#d32f2f;
+  --red-dark:#a82323;
+  --red-soft:#fdecec;
+  --line:#e6e6e9;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:'Vazirmatn',Tahoma,system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--red);text-decoration:none}
+a:hover{color:var(--red-dark)}
+img{display:block;max-width:100%;height:auto}
+.wrap{width:min(1140px,100% - 2rem);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- header ---------- */
+.site-head{
+  position:sticky;top:0;z-index:30;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.65rem;color:var(--ink)}
+.brand-mark{
+  width:42px;height:42px;flex:0 0 auto;border-radius:12px;
+  display:grid;place-items:center;
+  background:var(--red);color:#fff;
+  font-weight:700;font-size:1.1rem;
+  box-shadow:0 6px 16px rgba(211,47,47,.28);
+}
+.brand strong{display:block;font-size:1.02rem;letter-spacing:.2px}
+.brand small{display:block;color:var(--muted);font-size:.75rem;line-height:1.5}
+.nav{display:flex;align-items:center;gap:.35rem}
+.nav a{
+  color:var(--ink-2);font-size:.9rem;
+  padding:.4rem .7rem;border-radius:9px;
+}
+.nav a:hover{color:var(--red);background:var(--red-soft)}
+.nav .nav-cta{color:#fff;background:var(--red);font-weight:700;padding:.45rem 1rem;border-radius:10px}
+.nav .nav-cta:hover{background:var(--red-dark);color:#fff}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  font:inherit;font-size:.95rem;font-weight:700;
+  padding:.75rem 1.5rem;border-radius:11px;cursor:pointer;
+  border:1px solid var(--red);background:var(--red);color:#fff;
+  transition:background .16s ease,border-color .16s ease,transform .16s ease,box-shadow .16s ease;
+}
+.btn:hover{background:var(--red-dark);border-color:var(--red-dark);color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px rgba(211,47,47,.22)}
+.btn:focus-visible{outline:3px solid rgba(211,47,47,.35);outline-offset:2px}
+.btn-ghost{background:#fff;color:var(--red);border-color:var(--red)}
+.btn-ghost:hover{background:var(--red-soft);color:var(--red-dark);box-shadow:none}
+
+/* ---------- hero ---------- */
+.hero{
+  padding:clamp(2.4rem,6vw,4.2rem) 0 clamp(2rem,5vw,3rem);
+  background:
+    linear-gradient(180deg,var(--red-soft) 0%,#fff 78%);
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;gap:2rem;grid-template-columns:1.15fr .85fr;align-items:center}
+.kicker{
+  display:inline-flex;align-items:center;gap:.5rem;
+  font-size:.8rem;font-weight:700;color:var(--red);
+  border:1px solid rgba(211,47,47,.3);border-radius:999px;
+  background:#fff;padding:.28rem .8rem;
+}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
+h1{font-size:clamp(1.8rem,4.6vw,2.9rem);line-height:1.4;margin:1rem 0 .35rem;letter-spacing:-.4px}
+h1 .red{color:var(--red)}
+.work-note{
+  color:var(--muted);font-size:.82rem;margin:0 0 1rem;
+  display:inline-block;border-inline-start:3px solid var(--red);padding-inline-start:.6rem;
+}
+.lead{max-width:38rem;color:var(--ink-2);font-size:clamp(.95rem,2.3vw,1.02rem);margin:0 0 1.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.hero-figure{
+  border:1px solid var(--line);border-radius:20px;overflow:hidden;
+  box-shadow:0 18px 40px -24px rgba(0,0,0,.45);background:#fff;
+}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%}
+
+/* ---------- sections ---------- */
+section{padding:clamp(2.2rem,5.5vw,3.6rem) 0}
+.sec-head{max-width:44rem;margin-bottom:1.6rem}
+.sec-kicker{color:var(--red);font-size:.78rem;font-weight:700;letter-spacing:1px}
+h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
+.sec-sub{color:var(--muted);font-size:.93rem;margin:0}
+
+/* ---------- services ---------- */
+.svc-grid{display:grid;gap:1rem;grid-template-columns:1fr}
+.svc{
+  border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.2rem 1.15rem 1.25rem;background:#fff;
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+.svc:hover{border-color:rgba(211,47,47,.45);box-shadow:0 14px 30px -22px rgba(0,0,0,.5);transform:translateY(-2px)}
+.svc-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.35rem}
+.svc h3{font-size:1.05rem;margin:0}
+.svc p{margin:.2rem 0 .8rem;color:var(--muted);font-size:.86rem}
+.icon{
+  width:38px;height:38px;flex:0 0 auto;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--red-soft);color:var(--red);
+}
+.icon svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.icon-lg{width:44px;height:44px;border-radius:12px}
+.icon-lg svg{width:22px;height:22px}
+.svc ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;font-size:.88rem;color:var(--ink-2)}
+.svc li{display:flex;align-items:flex-start;gap:.45rem;line-height:1.7}
+.svc li::before{
+  content:"";flex:0 0 auto;width:7px;height:7px;margin-top:.55rem;border-radius:2px;
+  background:var(--red);
+}
+
+/* ---------- gallery ---------- */
+.gallery{background:var(--bg-soft);border-block:1px solid var(--line)}
+.gal-grid{display:grid;gap:1.1rem;grid-template-columns:1fr}
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:box-shadow .18s ease,transform .18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -26px rgba(0,0,0,.55)}
+.card img{aspect-ratio:4/3;object-fit:cover;width:100%;background:#eee}
+.card-body{padding:.9rem 1rem 1.05rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+.card h3{margin:0;font-size:1rem}
+.card p{margin:0;font-size:.85rem;color:var(--muted)}
+.price{
+  margin-top:.55rem;font-size:.95rem;font-weight:700;color:var(--red);
+  display:inline-flex;align-items:center;gap:.4rem;
+}
+.price svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.price small{font-weight:400;color:var(--muted);font-size:.78rem}
+.price-note{
+  margin:1.4rem 0 0;font-size:.82rem;color:var(--muted);
+  background:#fff;border:1px dashed rgba(211,47,47,.35);border-radius:10px;
+  padding:.7rem .9rem;
+}
+
+/* ---------- order / contact ---------- */
+.order-grid{display:grid;gap:1.2rem;grid-template-columns:1fr 1fr;align-items:start}
+.panel{
+  border:1px solid var(--line);border-radius:18px;padding:clamp(1.1rem,3vw,1.8rem);background:#fff;
+}
+.panel .icon-lg{margin-bottom:.7rem}
+.panel h2{margin-top:0}
+.panel .sec-sub{margin-bottom:1rem}
+.contact-list{list-style:none;margin:0;padding:0;display:grid;gap:.65rem}
+.contact-list li{display:flex;align-items:center;gap:.6rem}
+.contact-list a,.contact-list span.value{
+  color:var(--ink);font-size:1rem;direction:ltr;unicode-bidi:plaintext;font-weight:700;
+}
+.contact-list a:hover{color:var(--red)}
+.contact-list .label{color:var(--muted);font-size:.85rem;min-width:3.6rem}
+.benefits{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.benefits li{display:flex;gap:.6rem;align-items:flex-start}
+.benefits strong{display:block;font-size:.95rem}
+.benefits span{color:var(--muted);font-size:.85rem;line-height:1.7}
+.benefits .icon{width:34px;height:34px;border-radius:9px}
+.benefits .icon svg{width:18px;height:18px}
+.order-note{margin:1rem 0 0;color:var(--muted);font-size:.82rem}
+
+/* ---------- footer ---------- */
+.site-foot{border-top:1px solid var(--line);background:#fff;padding:2.2rem 0 1.6rem}
+.foot-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));align-items:start}
+.foot-title{margin:0 0 .35rem;font-size:.98rem}
+.foot-text{color:var(--muted);font-size:.86rem;margin:0}
+.foot-links{list-style:none;margin:0;padding:0;display:grid;gap:.45rem;font-size:.88rem}
+.foot-bottom{
+  margin-top:1.8rem;padding-top:1rem;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;
+  color:var(--muted);font-size:.8rem;
+}
+.badge-credit{
+  display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;color:var(--red);
+  border:1px solid rgba(211,47,47,.3);border-radius:999px;padding:.2rem .7rem;background:var(--red-soft);
+}
+
+@media (min-width:700px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .gal-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-figure{order:-1}
+  .order-grid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .nav a:not(.nav-cta){display:none}
+  .brand small{display:none}
+  .head-inner{padding:.6rem 0}
+  .hero{padding-top:1.6rem}
+  .btn{width:100%}
+  .hero-actions{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">P</span>
+      <span>
+        <strong>چاپ دیجیتال پارسا</strong>
+        <small>چاپ، کافی‌نت، لوازم تحریر و خدمات دفتر فنی</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="منوی اصلی">
+      <a href="#services">خدمات</a>
+      <a href="#gallery">نمونه‌کارها</a>
+      <a href="#order">تماس</a>
+      <a class="nav-cta" href="#order">ثبت سفارش</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="kicker">چاپ سریع، تمیز و با کیفیت</span>
+        <h1>چاپ دیجیتال <span class="red">پارسا</span></h1>
+        <p class="work-note">نمونه‌کار طراحی سایت توسط DigiBenis</p>
+        <p class="lead">
+          کارت ویزیت، تراکت، بروشور و بنر را با کیفیت چاپ دیجیتال سفارش دهید.
+          کافی‌نت، پرینت و کپی، لوازم تحریر و مشاوره چاپ هم همین‌جاست.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#order">ثبت سفارش و تماس</a>
+          <a class="btn btn-ghost" href="#gallery">دیدن نمونه‌کارها</a>
+        </div>
+      </div>
+      <div class="hero-figure">
+        <img src="assets/print-shop.jpg" width="900" height="675" alt="داخل چاپخانه و کافی‌نت پارسا با دستگاه‌های چاپ و رایانه" loading="eager">
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">خدمات</span>
+        <h2>هر کاری که به چاپ و دفتر فنی مربوط است</h2>
+        <p class="sec-sub">چهار گروه خدمت، همه در یک جا.</p>
+      </div>
+
+      <div class="svc-grid">
+        <article class="svc">
+          <div class="svc-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9V4h12v5"/><rect x="3" y="9" width="18" height="7" rx="2"/><path d="M7 16h10v4H7z"/></svg></span>
+            <h3>چاپ دیجیتال</h3>
+          </div>
+          <p>از کارت ویزیت تا بنر، با کاغذ و رنگ به انتخاب شما.</p>
+          <ul>
+            <li>کارت ویزیت و تراکت</li>
+            <li>بروشور و کاتالوگ</li>
+            <li>بنر و پوستر</li>
+            <li>فاکتور و ست اداری</li>
+            <li>پرینت رنگی و سیاه‌وسفید</li>
+            <li>لمینت و صحافی</li>
+          </ul>
+        </article>
+
+        <article class="svc">
+          <div class="svc-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></span>
+            <h3>کافی‌نت</h3>
+          </div>
+          <p>کارهای روزمره اداری و اینترنتی، سریع و بی‌دردسر.</p>
+          <ul>
+            <li>پرینت و کپی</li>
+            <li>اسکن و ارسال فایل</li>
+            <li>تایپ فارسی و انگلیسی</li>
+            <li>اینترنت و کارهای اداری آنلاین</li>
+            <li>ثبت‌نام و پرداخت‌های اینترنتی</li>
+          </ul>
+        </article>
+
+        <article class="svc">
+          <div class="svc-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h11v16H4zM15 9h5v12h-5z"/><path d="M7 9h5M7 13h5M7 17h5"/></svg></span>
+            <h3>لوازم تحریر</h3>
+          </div>
+          <p>ملزومات مدرسه و اداره، همیشه موجود.</p>
+          <ul>
+            <li>دفتر و کاغذ</li>
+            <li>خودکار و مداد</li>
+            <li>پوشه و زون‌کن</li>
+            <li>ملزومات اداری و مدرسه</li>
+          </ul>
+        </article>
+
+        <article class="svc">
+          <div class="svc-head">
+            <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg></span>
+            <h3>خدمات دفتر فنی</h3>
+          </div>
+          <p>از طراحی تا دیده‌شدن برند، کنار شما.</p>
+          <ul>
+            <li>طراحی گرافیک: لوگو، کارت ویزیت، بروشور</li>
+            <li>طراحی سایت</li>
+            <li>سئو</li>
+            <li>تولید محتوا</li>
+            <li>مشاوره چاپ</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">نمونه‌کار</span>
+        <h2>چند نمونه از کارهای ما</h2>
+        <p class="sec-sub">عکس‌ها نمونه‌اند. قیمت‌ها برای آشنایی با بازه کار است.</p>
+      </div>
+
+      <div class="gal-grid">
+        <article class="card">
+          <img src="assets/business-cards.jpg" width="900" height="675" alt="دسته کارت ویزیت چاپ‌شده با طرح سفید، مشکی و قرمز" loading="lazy">
+          <div class="card-body">
+            <h3>کارت ویزیت</h3>
+            <p>چاپ دیجیتال دورو، سلفون مات، برش تمیز.</p>
+            <span class="price">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+              از ۴۵۰٬۰۰۰ تومان <small>/ ۱۰۰۰ عدد</small>
+            </span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/flyers.jpg" width="900" height="675" alt="تراکت و بروشور تاشوی چاپ‌شده با طرح قرمز و مشکی" loading="lazy">
+          <div class="card-body">
+            <h3>تراکت و بروشور</h3>
+            <p>تراکت A5 و بروشور تاشو، کاغذ تحریر یا گلاسه.</p>
+            <span class="price">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+              از ۳۵۰٬۰۰۰ تومان <small>/ ۱۰۰۰ برگ</small>
+            </span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/stationery.jpg" width="900" height="675" alt="لوازم تحریر و ملزومات اداری: دفتر، خودکار، پوشه، منگنه و مداد" loading="lazy">
+          <div class="card-body">
+            <h3>لوازم تحریر و ست اداری</h3>
+            <p>دفتر، خودکار، پوشه و ملزومات روزمره اداره.</p>
+            <span class="price">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+              از ۱۵۰٬۰۰۰ تومان <small>/ سبد خرید</small>
+            </span>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/print-shop.jpg" width="900" height="675" alt="داخل چاپخانه و کافی‌نت با دستگاه چاپ دیجیتال رنگی و رایانه" loading="lazy">
+          <div class="card-body">
+            <h3>کافی‌نت و پرینت</h3>
+            <p>پرینت رنگی و سیاه‌وسفید، کپی، اسکن و تایپ.</p>
+            <span class="price">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+              از ۵٬۰۰۰ تومان <small>/ هر برگ</small>
+            </span>
+          </div>
+        </article>
+      </div>
+
+      <p class="price-note">
+        قیمت‌ها نمونه و تقریبی است. قیمت نهایی بعد از بررسی فایل و نوع کاغذ اعلام می‌شود.
+      </p>
+    </div>
+  </section>
+
+  <section id="order">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">سفارش و تماس</span>
+        <h2>سفارش خود را ثبت کنید</h2>
+        <p class="sec-sub">تلفن یا ایمیل بزنید. فایل را بفرستید تا بررسی کنیم.</p>
+      </div>
+
+      <div class="order-grid">
+        <div class="panel">
+          <span class="icon icon-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5c0 8.3 6.7 15 15 15l1-4-5-2-2 2a12 12 0 0 1-5-5l2-2-2-5z"/></svg></span>
+          <h2 style="font-size:1.15rem">تماس مستقیم</h2>
+          <p class="sec-sub">پاسخ در ساعات کاری، همان روز.</p>
+          <ul class="contact-list">
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5c0 8.3 6.7 15 15 15l1-4-5-2-2 2a12 12 0 0 1-5-5l2-2-2-5z"/></svg></span>
+              <span class="label">تلفن</span>
+              <a href="tel:+989105929795">0910 592 9795</a>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5c0 8.3 6.7 15 15 15l1-4-5-2-2 2a12 12 0 0 1-5-5l2-2-2-5z"/></svg></span>
+              <span class="label">تلفن</span>
+              <a href="tel:+989192477435">0919 247 7435</a>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <span class="label">ایمیل</span>
+              <a href="mailto:Digibenis@gmail.com">Digibenis@gmail.com</a>
+            </li>
+          </ul>
+          <p class="order-note">
+            فایل طرح را می‌توانید با واتس‌اپ یا ایمیل بفرستید. فایل PDF با کیفیت چاپ بهترین نتیجه را دارد.
+          </p>
+          <div class="hero-actions" style="margin-top:1rem">
+            <a class="btn" href="tel:+989105929795">تماس تلفنی</a>
+            <a class="btn btn-ghost" href="mailto:Digibenis@gmail.com">ارسال ایمیل</a>
+          </div>
+        </div>
+
+        <div class="panel">
+          <span class="icon icon-lg" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 10-4.1-1.8-7-5.6-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h2 style="font-size:1.15rem">چرا پارسا؟</h2>
+          <p class="sec-sub">کار سریع، قیمت روشن، برخورد خوب.</p>
+          <ul class="benefits">
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <div>
+                <strong>تحویل سریع</strong>
+                <span>کارهای فوری همان روز آماده می‌شود.</span>
+              </div>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>
+              <div>
+                <strong>قیمت روشن</strong>
+                <span>قبل از چاپ، قیمت و کاغذ را با شما هماهنگ می‌کنیم.</span>
+              </div>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 14l3-3 2 2 3-4"/></svg></span>
+              <div>
+                <strong>بررسی فایل پیش از چاپ</strong>
+                <span>اندازه، حاشیه و رنگ فایل را کنترل می‌کنیم.</span>
+              </div>
+            </li>
+            <li>
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></span>
+              <div>
+                <strong>همه خدمات در یک جا</strong>
+                <span>چاپ، کافی‌نت، لوازم تحریر و طراحی.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <p class="foot-title">چاپ دیجیتال پارسا</p>
+        <p class="foot-text">چاپ دیجیتال، کافی‌نت، لوازم تحریر و خدمات دفتر فنی.</p>
+        <p style="margin:.6rem 0 0"><span class="badge-credit">نمونه‌کار طراحی سایت توسط DigiBenis</span></p>
+      </div>
+
+      <div>
+        <p class="foot-title">خدمات</p>
+        <ul class="foot-links">
+          <li><a href="#services">چاپ دیجیتال</a></li>
+          <li><a href="#services">کافی‌نت</a></li>
+          <li><a href="#services">لوازم تحریر</a></li>
+          <li><a href="#services">خدمات دفتر فنی</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="foot-title">تماس</p>
+        <ul class="foot-links">
+          <li><a href="tel:+989105929795" dir="ltr">0910 592 9795</a></li>
+          <li><a href="tel:+989192477435" dir="ltr">0919 247 7435</a></li>
+          <li><a href="mailto:Digibenis@gmail.com">Digibenis@gmail.com</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="foot-title">سایت اصلی</p>
+        <p class="foot-text"><a href="https://digibenis.ir" target="_blank" rel="noopener">digibenis.ir</a></p>
+      </div>
+    </div>
+
+    <div class="foot-bottom">
+      <span>این صفحه نمونه‌کار است و به سایت اصلی متصل نیست.</span>
+      <span>© DigiBenis</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var links = document.querySelectorAll('a[href^="#"]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].addEventListener('click', function (e) {
+      var id = this.getAttribute('href');
+      if (id === '#' || !document.querySelector(id)) return;
+      e.preventDefault();
+      document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (history.replaceState) history.replaceState(null, '', id);
+    });
+  }
+})();
+</script>
+</body>
+</html>
