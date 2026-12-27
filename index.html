@@ -210,9 +210,58 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
   border:1px solid rgba(211,47,47,.3);border-radius:999px;padding:.2rem .7rem;background:var(--red-soft);
 }
 
+/* ---------- price list ---------- */
+.price-intro{margin:0 0 1.4rem}
+.price-list{display:grid;gap:.9rem}
+.pgroup{border:1px solid var(--line);border-radius:var(--radius);background:#fff;overflow:hidden}
+.pgroup[open]{border-color:rgba(211,47,47,.35)}
+.pgroup summary{
+  cursor:pointer;list-style:none;display:flex;align-items:center;gap:.55rem;
+  padding:.85rem 1rem;font-weight:700;font-size:.98rem;
+}
+.pgroup summary::-webkit-details-marker{display:none}
+.pgroup summary::after{
+  content:"+";margin-inline-start:auto;color:var(--red);font-weight:700;font-size:1.15rem;line-height:1;
+}
+.pgroup[open] summary::after{content:"\2013"}
+.pgroup summary:focus-visible{outline:3px solid rgba(211,47,47,.35);outline-offset:-3px}
+.pgroup .tag{
+  font-weight:400;font-size:.74rem;color:var(--muted);background:var(--bg-soft);
+  border:1px solid var(--line);border-radius:999px;padding:.08rem .5rem;
+}
+.tscroll{overflow-x:auto;border-top:1px solid var(--line)}
+.prices-tbl{width:100%;border-collapse:collapse;font-size:.86rem;min-width:420px}
+.prices-tbl th,.prices-tbl td{padding:.5rem .7rem;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.prices-tbl th{background:var(--bg-soft);font-size:.79rem;color:var(--ink-2);font-weight:700}
+.prices-tbl td:last-child{font-weight:700;color:var(--red)}
+.prices-tbl tr:last-child td{border-bottom:0}
+.pgroup .pnote{margin:0;padding:.65rem .9rem;font-size:.79rem;color:var(--muted);background:var(--bg-soft);border-top:1px solid var(--line)}
+.pcards{display:grid;gap:.8rem;grid-template-columns:1fr}
+.pcard{border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem}
+.pcard h4{margin:0 0 .4rem;font-size:.92rem;color:var(--red)}
+.pcard ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem;font-size:.85rem;color:var(--ink-2)}
+.pcard li{display:flex;gap:.4rem;line-height:1.7}
+.pcard li::before{content:"";flex:0 0 auto;width:6px;height:6px;margin-top:.6rem;border-radius:2px;background:var(--red)}
+
+/* ---------- articles ---------- */
+.posts{background:var(--bg-soft);border-block:1px solid var(--line)}
+.posts-grid{display:grid;gap:1.1rem;grid-template-columns:1fr}
+.post{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:box-shadow .18s ease,transform .18s ease;
+}
+.post:hover{transform:translateY(-3px);box-shadow:0 18px 36px -26px rgba(0,0,0,.55)}
+.post img{aspect-ratio:16/9;object-fit:cover;width:100%;background:#eee}
+.post-body{padding:.95rem 1rem 1.05rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.post h3{margin:0;font-size:.98rem;line-height:1.65}
+.post p{margin:0;font-size:.85rem;color:var(--muted)}
+.post-link{margin-top:auto;padding-top:.55rem;font-size:.86rem;font-weight:700}
+
 @media (min-width:700px){
   .svc-grid{grid-template-columns:repeat(2,1fr)}
   .gal-grid{grid-template-columns:repeat(2,1fr)}
+  .posts-grid{grid-template-columns:repeat(2,1fr)}
+  .pcards{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:860px){
   .hero-grid{grid-template-columns:1fr}
@@ -246,6 +295,8 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
     <nav class="nav" aria-label="منوی اصلی">
       <a href="#services">خدمات</a>
       <a href="#gallery">نمونه‌کارها</a>
+      <a href="#prices">قیمت‌ها</a>
+      <a href="#articles">مقاله‌ها</a>
       <a href="#order">تماس</a>
       <a class="nav-cta" href="#order">ثبت سفارش</a>
     </nav>
@@ -407,6 +458,273 @@ h2{font-size:clamp(1.3rem,3.2vw,1.8rem);margin:.25rem 0 .4rem;line-height:1.5}
       <p class="price-note">
         قیمت‌ها نمونه و تقریبی است. قیمت نهایی بعد از بررسی فایل و نوع کاغذ اعلام می‌شود.
       </p>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">لیست قیمت</span>
+        <h2>نرخ خدمات دفتر فنی و چاپ</h2>
+      </div>
+      <p class="price-note price-intro">
+        قیمت‌ها بر اساس نرخ ابتدای سال ۱۴۰۵ محاسبه شده و ممکن است تغییر کند. قیمت نهایی بعد از بررسی فایل و جنس کاغذ اعلام می‌شود.
+      </p>
+
+      <div class="price-list">
+        <details class="pgroup" open>
+          <summary>کارت ویزیت افست <span class="tag">۲۸ نوع کارت</span></summary>
+          <div class="tscroll">
+            <table class="prices-tbl">
+              <thead>
+                <tr><th>نوع کارت</th><th>حداقل تیراژ</th><th>زمان تحویل</th><th>قیمت از (تومان)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>سلفون مات</td><td>۵۰۰</td><td>۷ روز</td><td>۴۶۰٬۰۰۰</td></tr>
+                <tr><td>سلفون براق</td><td>۵۰۰</td><td>۷ روز</td><td>۴۶۰٬۰۰۰</td></tr>
+                <tr><td>گلاسه یووی</td><td>۱۰۰۰</td><td>۶ روز</td><td>۵۲۰٬۰۰۰</td></tr>
+                <tr><td>گلاسه بدون روکش</td><td>۱۰۰۰</td><td>۸ روز</td><td>۵۸۰٬۰۰۰</td></tr>
+                <tr><td>سلفون مات مربع دورگرد</td><td>۱۰۰۰</td><td>۸ روز</td><td>۶۴۰٬۰۰۰</td></tr>
+                <tr><td>سلفون براق مربع دورگرد</td><td>۱۰۰۰</td><td>۸ روز</td><td>۶۴۰٬۰۰۰</td></tr>
+                <tr><td>کتان امباس</td><td>۱۰۰۰</td><td>۶ روز</td><td>۶۸۰٬۰۰۰</td></tr>
+                <tr><td>کارتی ۳۰۰ گرم</td><td>۱۰۰۰</td><td>۱۷ روز</td><td>۷۲۰٬۰۰۰</td></tr>
+                <tr><td>کتان امباس دورگرد</td><td>۱۰۰۰</td><td>۱۰ روز</td><td>۹۴۰٬۰۰۰</td></tr>
+                <tr><td>لمینت براق مربع</td><td>۱۰۰۰</td><td>۱۰ روز</td><td>۱٬۰۰۰٬۰۰۰</td></tr>
+                <tr><td>کتان ۳۰۰ گرم</td><td>۵۰۰</td><td>۷ روز</td><td>۱٬۰۳۰٬۰۰۰</td></tr>
+                <tr><td>لمینت برجسته</td><td>۵۰۰</td><td>۷ روز</td><td>۱٬۰۳۰٬۰۰۰</td></tr>
+                <tr><td>لمینت براق</td><td>۵۰۰</td><td>۷ روز</td><td>۱٬۱۰۰٬۰۰۰</td></tr>
+                <tr><td>سلفون مات مخملی</td><td>۱۰۰۰</td><td>۷ روز</td><td>۱٬۱۰۰٬۰۰۰</td></tr>
+                <tr><td>لمینت براق ویزیتی</td><td>۱۰۰۰</td><td>۱۰ روز</td><td>۱٬۲۳۰٬۰۰۰</td></tr>
+                <tr><td>لمینت مات مربع</td><td>۱۰۰۰</td><td>۱۰ روز</td><td>۱٬۳۳۰٬۰۰۰</td></tr>
+                <tr><td>لمینت مات</td><td>۵۰۰</td><td>۷ روز</td><td>۱٬۳۵۰٬۰۰۰</td></tr>
+                <tr><td>سلفون مات دو رو موضعی</td><td>۱۰۰۰</td><td>۱۰ روز</td><td>۱٬۴۴۰٬۰۰۰</td></tr>
+                <tr><td>سلفون مات مخملی دورگرد</td><td>۱۰۰۰</td><td>۱۵ روز</td><td>۱٬۴۵۰٬۰۰۰</td></tr>
+                <tr><td>لمینت براق طرح موج</td><td>۱۰۰۰</td><td>۱۵ روز</td><td>۱٬۶۲۰٬۰۰۰</td></tr>
+                <tr><td>لمینت برجسته مخملی</td><td>۱۰۰۰</td><td>۷ روز</td><td>۱٬۶۱۰٬۰۰۰</td></tr>
+                <tr><td>لمینت مات ویزیتی</td><td>۱۰۰۰</td><td>۱۰ روز</td><td>۱٬۶۶۰٬۰۰۰</td></tr>
+                <tr><td>سلفون مات مخملی موضعی</td><td>۱۰۰۰</td><td>۱۰ روز</td><td>۱٬۷۲۰٬۰۰۰</td></tr>
+                <tr><td>لمینت مات طرح موج</td><td>۱۰۰۰</td><td>۱۵ روز</td><td>۲٬۰۳۰٬۰۰۰</td></tr>
+                <tr><td>لمینت برجسته طلاکوب</td><td>۱۰۰۰</td><td>۷ روز</td><td>۲٬۱۸۰٬۰۰۰</td></tr>
+                <tr><td>سلفون مات دورو طلاکوب</td><td>۱۰۰۰</td><td>۱۰ روز</td><td>۲٬۴۷۰٬۰۰۰</td></tr>
+                <tr><td>سلفون مات مخملی طلاکوب</td><td>۱۰۰۰</td><td>۱۲ روز</td><td>۲٬۷۶۰٬۰۰۰</td></tr>
+                <tr><td>لمینت برجسته مخملی طلاکوب</td><td>۱۰۰۰</td><td>۱۳ روز</td><td>۳٬۲۸۰٬۰۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pnote">«از» برای حداقل تیراژ نوشته شده و قیمت با افزایش تیراژ و خدمات پس از چاپ تغییر می‌کند.</p>
+        </details>
+
+        <details class="pgroup">
+          <summary>کپی و پرینت سیاه‌وسفید <span class="tag">۶ ردیف</span></summary>
+          <div class="tscroll">
+            <table class="prices-tbl">
+              <thead><tr><th>شرح خدمات</th><th>قیمت (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>فتوکپی سیاه‌وسفید یک‌رو A4</td><td>۱۵٬۰۰۰</td></tr>
+                <tr><td>فتوکپی سیاه‌وسفید دورو A4</td><td>۲۵٬۰۰۰</td></tr>
+                <tr><td>فتوکپی سیاه‌وسفید یک‌رو A3</td><td>۳۰٬۰۰۰</td></tr>
+                <tr><td>پرینت سیاه‌وسفید یک‌رو A4</td><td>۱۵٬۰۰۰</td></tr>
+                <tr><td>پرینت سیاه‌وسفید یک‌رو A3</td><td>۳۰٬۰۰۰</td></tr>
+                <tr><td>اجرت ریسوگراف تک‌رنگ (هر برگ، بالای ۱۰۰۰ برگ)</td><td>۱٬۲۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="pgroup">
+          <summary>کپی و پرینت رنگی <span class="tag">۱۴ ردیف</span></summary>
+          <div class="tscroll">
+            <table class="prices-tbl">
+              <thead><tr><th>شرح خدمات</th><th>قیمت (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>فتوکپی رنگی یک‌رو A4</td><td>۲۷٬۰۰۰</td></tr>
+                <tr><td>فتوکپی رنگی دورو A4</td><td>۴۵٬۰۰۰</td></tr>
+                <tr><td>فتوکپی رنگی یک‌رو A3</td><td>۴۵٬۰۰۰</td></tr>
+                <tr><td>فتوکپی رنگی دورو A3</td><td>۸۵٬۰۰۰</td></tr>
+                <tr><td>پرینت رنگی یک‌رو A4</td><td>۲۷٬۰۰۰</td></tr>
+                <tr><td>پرینت رنگی یک‌رو A3</td><td>۴۵٬۰۰۰</td></tr>
+                <tr><td>پرینت رنگی یک‌رو مقوای گلاسه و کتان تا ۱۶۰ گرم A4</td><td>۴۵٬۰۰۰</td></tr>
+                <tr><td>پرینت رنگی یک‌رو مقوای گلاسه و کتان تا ۲۵۰ گرم A4</td><td>۵۵٬۰۰۰</td></tr>
+                <tr><td>پرینت رنگی یک‌رو مقوای گلاسه و کتان تا ۱۶۰ گرم A3</td><td>۷۵٬۰۰۰</td></tr>
+                <tr><td>پرینت رنگی یک‌رو مقوای گلاسه و کتان تا ۲۵۰ گرم A3</td><td>۹۰٬۰۰۰</td></tr>
+                <tr><td>پرینت رنگی فتوگلاسه A4</td><td>۲۱۰٬۰۰۰</td></tr>
+                <tr><td>پرینت طلق ترنسپارنت A4</td><td>۱۴۰٬۰۰۰</td></tr>
+                <tr><td>پرینت رنگی لیبل (پشت‌چسب‌دار) A4</td><td>۶۰٬۰۰۰</td></tr>
+                <tr><td>پرینت کالک A4</td><td>۷۵٬۰۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="pgroup">
+          <summary>پلات سیاه‌وسفید و رنگی <span class="tag">۱۰ ردیف</span></summary>
+          <div class="tscroll">
+            <table class="prices-tbl">
+              <thead><tr><th>شرح خدمات</th><th>قیمت (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>پلات سیاه‌وسفید A3</td><td>۳۵٬۰۰۰</td></tr>
+                <tr><td>پلات سیاه‌وسفید A2</td><td>۶۰٬۰۰۰</td></tr>
+                <tr><td>پلات سیاه‌وسفید A1</td><td>۱۰۰٬۰۰۰</td></tr>
+                <tr><td>پلات سیاه‌وسفید A0</td><td>۱۶۵٬۰۰۰</td></tr>
+                <tr><td>پلات رنگی A2</td><td>۱۲۰٬۰۰۰</td></tr>
+                <tr><td>پلات رنگی A1</td><td>۲۰۰٬۰۰۰</td></tr>
+                <tr><td>پلات رنگی A0</td><td>۳۲۰٬۰۰۰</td></tr>
+                <tr><td>پلات رنگی مقوای گلاسه یا کوتد (هر متر)</td><td>۵۷۰٬۰۰۰</td></tr>
+                <tr><td>پلات رنگی فتوگلاسه (هر متر)</td><td>۶۸۰٬۰۰۰</td></tr>
+                <tr><td>فتولامینه اینته‌شی هر متر پلات رنگی</td><td>۸۲۰٬۰۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="pgroup">
+          <summary>اسکن و لمینت <span class="tag">۱۱ ردیف</span></summary>
+          <div class="tscroll">
+            <table class="prices-tbl">
+              <thead><tr><th>شرح خدمات</th><th>قیمت (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>اسکن سیاه‌وسفید A4</td><td>۱۵٬۰۰۰</td></tr>
+                <tr><td>اسکن سیاه‌وسفید A3</td><td>۲۵٬۰۰۰</td></tr>
+                <tr><td>اسکن رنگی A4</td><td>۲۰٬۰۰۰</td></tr>
+                <tr><td>اسکن رنگی A3</td><td>۳۳٬۰۰۰</td></tr>
+                <tr><td>اسکن سیاه‌وسفید طولی (هر متر)</td><td>۱۵۰٬۰۰۰</td></tr>
+                <tr><td>اسکن رنگی طولی (هر متر)</td><td>۲۷۰٬۰۰۰</td></tr>
+                <tr><td>پرس کارت</td><td>۸۵٬۰۰۰</td></tr>
+                <tr><td>لمینت A4</td><td>۱۷۰٬۰۰۰</td></tr>
+                <tr><td>لمینت A3</td><td>۳۰۰٬۰۰۰</td></tr>
+                <tr><td>لمینت براق (هر متر)</td><td>۵۵۰٬۰۰۰</td></tr>
+                <tr><td>لمینت مات (هر متر)</td><td>۶۵۰٬۰۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="pgroup">
+          <summary>بنر و کاتر پلاتر <span class="tag">۶ ردیف</span></summary>
+          <div class="tscroll">
+            <table class="prices-tbl">
+              <thead><tr><th>شرح خدمات</th><th>قیمت (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>چاپ بنر درجه ۱ (هر متر)</td><td>۵۲۰٬۰۰۰</td></tr>
+                <tr><td>چاپ بنر درجه ۲ (هر متر)</td><td>۴۵۰٬۰۰۰</td></tr>
+                <tr><td>چاپ فلکس (هر متر)</td><td>۱٬۳۵۰٬۰۰۰</td></tr>
+                <tr><td>چاپ مش (هر متر)</td><td>۱٬۴۰۰٬۰۰۰</td></tr>
+                <tr><td>چاپ استیکر و بک‌لایت (هر متر)</td><td>۱٬۶۰۰٬۰۰۰</td></tr>
+                <tr><td>کاتر پلات (متر طول)</td><td>۱٬۷۰۰٬۰۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="pgroup">
+          <summary>صحافی و ته‌بند فلزی <span class="tag">۶ ردیف</span></summary>
+          <div class="tscroll">
+            <table class="prices-tbl">
+              <thead><tr><th>شرح خدمات</th><th>قیمت (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>صحافی فنری گرد تا سایز ۱۲ بدون طلق</td><td>۷۵٬۰۰۰</td></tr>
+                <tr><td>صحافی فنری گرد سایز ۱۲ تا ۲۴ بدون طلق</td><td>۸۵٬۰۰۰</td></tr>
+                <tr><td>صحافی فنری گرد سایز ۲۴ تا ۳۵ بدون طلق</td><td>۱۲۰٬۰۰۰</td></tr>
+                <tr><td>صحافی فنری گرد سایز ۳۵ تا ۴۵ بدون طلق</td><td>۱۶۰٬۰۰۰</td></tr>
+                <tr><td>صحافی کشویی</td><td>۷۰٬۰۰۰</td></tr>
+                <tr><td>منگنه کتاب (هر جلد)</td><td>۱۵٬۰۰۰</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details class="pgroup">
+          <summary>خدمات جانبی <span class="tag">۶ ردیف</span></summary>
+          <div class="tscroll">
+            <table class="prices-tbl">
+              <thead><tr><th>شرح خدمات</th><th>قیمت (تومان)</th></tr></thead>
+              <tbody>
+                <tr><td>اجرت رایت CD (بدون CD)</td><td>۷۵٬۰۰۰</td></tr>
+                <tr><td>اجرت رایت DVD (بدون DVD)</td><td>۹۰٬۰۰۰</td></tr>
+                <tr><td>تایپ فوری</td><td>۹۰٬۰۰۰</td></tr>
+                <tr><td>اجرت طراحی گرافیکی، شیت‌بندی و… (هر ساعت)</td><td>۶۰۰٬۰۰۰</td></tr>
+                <tr><td>اجرت طراحی و اصلاح دو و سه‌بعدی و مدل‌سازی AutoCAD (هر ساعت)</td><td>۷۲۰٬۰۰۰</td></tr>
+                <tr><td>پرینت سه‌بعدی (بر اساس متریال و ساعت)</td><td>توافقی</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+
+      <div class="sec-head" style="margin-top:2rem;margin-bottom:1rem">
+        <span class="sec-kicker">چاپ افست و دیجیتال</span>
+        <h2 style="font-size:1.15rem">خدمات چاپ افست و دیجیتال</h2>
+        <p class="sec-sub">برای این کارها تیراژ و نوع کاغذ تعیین‌کننده قیمت است؛ استعلام بگیرید.</p>
+      </div>
+      <div class="pcards">
+        <div class="pcard">
+          <h4>چاپ افست</h4>
+          <ul>
+            <li>کارت ویزیت افست، از تیراژ ۵۰۰ عدد</li>
+            <li>تراکت افست، از تیراژ ۱۰۰۰ عدد</li>
+            <li>بروشور افست، از تیراژ ۱۰۰۰ عدد</li>
+            <li>ست اداری افست، بر اساس سفارش</li>
+            <li>خدمات پس از چاپ: برش، خط تا، پرفراژ، یووی موضعی، منگنه، صحافی گرم و سرد</li>
+          </ul>
+        </div>
+        <div class="pcard">
+          <h4>چاپ دیجیتال</h4>
+          <ul>
+            <li>کارت ویزیت دیجیتال، تیراژ کم و فوری</li>
+            <li>تراکت دیجیتال، از ۲۵ عدد</li>
+            <li>بروشور دیجیتال، تیراژ کم</li>
+            <li>صحافی دیجیتال: منگنه، شیرازه و صحافی سیمی (فنر)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="posts" id="articles">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-kicker">مقاله‌ها</span>
+        <h2>تازه‌ترین مقاله‌های DigiBenis</h2>
+        <p class="sec-sub">چهار نوشته درباره کار، هوش مصنوعی و دیده‌شدن در جست‌وجو.</p>
+      </div>
+
+      <div class="posts-grid">
+        <article class="post">
+          <img src="assets/article-version-jadid.jpg" width="800" height="450" alt="کاور مقاله وقتی نسخه جدید تو در دنیای قدیمی زندگی می‌کند" loading="lazy">
+          <div class="post-body">
+            <h3>وقتی نسخه جدید تو در دنیای قدیمی زندگی می‌کند</h3>
+            <p>چرا آدم توانا در محیطی که عقب مانده گیر می‌کند و راه بیرون آمدن چیست.</p>
+            <a class="post-link" href="https://digibenis.ir/vaghti-version-jadid-to-dar-donyaie-ghadimi/" target="_blank" rel="noopener">خواندن مقاله ←</a>
+          </div>
+        </article>
+
+        <article class="post">
+          <img src="assets/article-tanhaei-tavanmandi.jpg" width="800" height="450" alt="کاور مقاله از تنهایی تا توانمندی" loading="lazy">
+          <div class="post-body">
+            <h3>از تنهایی تا توانمندی؛ آغاز یک فصل تازه در زندگی کاری من</h3>
+            <p>روایت مسیر کاری از کار تنها تا ساختن تیم و یاد گرفتن هوش مصنوعی.</p>
+            <a class="post-link" href="https://digibenis.ir/az-tanhaei-ta-tavanmandi-hoosh-masnoei/" target="_blank" rel="noopener">خواندن مقاله ←</a>
+          </div>
+        </article>
+
+        <article class="post">
+          <img src="assets/article-ai-jobs-2026.jpg" width="800" height="450" alt="کاور مقاله هوش مصنوعی و آینده مشاغل در ۲۰۲۶" loading="lazy">
+          <div class="post-body">
+            <h3>هوش مصنوعی و آینده مشاغل در ۲۰۲۶؛ چه کسی برنده است؟</h3>
+            <p>کدام شغل‌ها با هوش مصنوعی تغییر می‌کنند و چه کسی از این تغییر سود می‌برد.</p>
+            <a class="post-link" href="https://digibenis.ir/ayande-mashaghel-hoosh-masnooei-2026/" target="_blank" rel="noopener">خواندن مقاله ←</a>
+          </div>
+        </article>
+
+        <article class="post">
+          <img src="assets/article-geo-ai.jpg" width="800" height="450" alt="کاور مقاله وقتی جواب را هوش مصنوعی می‌دهد" loading="lazy">
+          <div class="post-body">
+            <h3>وقتی جواب را هوش مصنوعی می‌دهد، چطور مشتری را به سایت خودتان بیاورید؟</h3>
+            <p>راه ساده برای دیده‌شدن در پاسخ‌های هوش مصنوعی و آوردن مشتری به سایت.</p>
+            <a class="post-link" href="https://digibenis.ir/geo-ai-overviews-jostojoe-hoosh-masnoei/" target="_blank" rel="noopener">خواندن مقاله ←</a>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
