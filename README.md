@@ -4,7 +4,7 @@
 
 نمونه‌کار طراحی سایت برای «چاپ دیجیتال پارسا»؛ طراحی و پیاده‌سازی توسط DigiBenis.
 
-صفحه سایت: <https://saffar994.github.io/parsa-digital-print/>
+صفحه سایت: <https://digibenis.github.io/parsa-digital-print/>
 
 ## خدمات
 
