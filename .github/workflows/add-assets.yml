@@ -1,0 +1,26 @@
+name: add-assets
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add-assets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images
+        run: |
+          mkdir -p assets
+          curl -fsSL https://envs.sh/ezaXOHha.jpg -o assets/business-cards.jpg
+          curl -fsSL https://envs.sh/57c3UxQN.jpg -o assets/flyers.jpg
+          curl -fsSL https://envs.sh/jePFKJbI.jpg -o assets/stationery.jpg
+          curl -fsSL https://envs.sh/Y1UM3boc.jpg -o assets/print-shop.jpg
+          ls -l assets
+      - name: Commit images
+        run: |
+          git config user.name "DigiBenis"
+          git config user.email "noreply@digibenis.ir"
+          git add assets
+          if git diff --staged --quiet; then echo "no change"; else git commit -m "assets: add gallery images"; git push; fi
