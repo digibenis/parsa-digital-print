@@ -1,0 +1,31 @@
+name: Rename brand to Parsino
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rename in index.html
+        run: |
+          python3 - <<'PY'
+          p = 'index.html'
+          s = open(p, encoding='utf-8').read()
+          s = s.replace('چاپ دیجیتال <span class="red">پارسا</span>', '<span class="red">پارسینو</span>')
+          s = s.replace('چاپ دیجیتال پارسا', 'پارسینو').replace('پارسا', 'پارسینو')
+          open(p, 'w', encoding='utf-8').write(s)
+          print('remaining parsaa:', s.count('پارسا'))
+          PY
+      - name: Commit and push
+        run: |
+          git config user.name "digibenis"
+          git config user.email "digibenis@gmail.com"
+          git add -A
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Rename brand from Parsa to Parsino"
+          git push
